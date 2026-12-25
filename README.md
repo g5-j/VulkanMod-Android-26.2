@@ -181,3 +181,18 @@ scripts/build-version.sh              per-version build tool
 
 * This project: MIT ([`LICENSE`](LICENSE)).
 * Upstream VulkanMod: LGPL-3.0 ([`LICENSE_VulkanMod_1.21.5`](LICENSE_VulkanMod_1.21.5)).
+
+## Minecraft 26.2 port status
+
+**WORK IN PROGRESS — NOT READY TO INSTALL.** The `port/minecraft-26.2` branch currently updates the Gradle/Fabric build target and mod metadata only. The renderer implementation and Android mixins still come from the 1.21.x generation and have not been ported to Minecraft 26.2. A successful build has not been demonstrated, and no 26.2 JAR should be treated as usable.
+
+Minecraft 26.2 already includes Mojang's experimental Vulkan backend, and Sodium 0.9.0 for 26.2 has experimental support for that backend. This changes the porting decision: before duplicating or replacing the renderer, the project must establish whether the Android/Pojav issue is native Vulkan loading, Android surface/swapchain integration, or renderer incompatibility. See the [Minecraft 26.2 Vulkan notes](https://www.minecraft.net/article/minecraft-java-edition-26-2) and [Sodium 0.9.0 for 26.2](https://modrinth.com/mod/sodium/version/mc26.2-0.9.0-fabric).
+
+The branch is isolated from `main`; do not merge it as a release until the 26.2 renderer and Android runtime paths are implemented and tested.
+
+### Current status
+
+- Build configuration and mod metadata target Minecraft 26.2 / Java 25.
+- The source renderer and Android mixins still target the older renderer generation.
+- Android ARM64 native loading and Vulkan surface creation have not been validated on-device.
+- No working Minecraft 26.2 JAR has been produced or runtime-tested.
