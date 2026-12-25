@@ -2,38 +2,29 @@
   "schemaVersion": 1,
   "id": "vulkanmod",
   "version": "${version}",
-
-  "name": "VulkanMod",
-  "description": "Bring Vulkan to Minecraft! Android port for PojavLauncher and other Android launchers.",
-  "authors": [
-    "Collateral",
-    "Endiq"
-  ],
-  "contributors": [
-    "artDev"
-  ],
+  "name": "VulkanMod Android 26.2",
+  "description": "Android Vulkan renderer integration for Minecraft Java Edition.",
+  "authors": ["Collateral", "Endiq", "g5-j"],
+  "contributors": ["artDev"],
   "contact": {
-    "homepage": "",
-    "sources": "https://github.com/xCollateral/VulkanMod"
+    "homepage": "https://github.com/g5-j/VulkanMod-Android-26.2",
+    "sources": "https://github.com/g5-j/VulkanMod-Android-26.2"
   },
-
   "icon": "assets/vulkanmod/vulkan-mod_android.png",
-
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "net.vulkanmod.Initializer"
-    ]
+    "client": ["net.vulkanmod.Initializer"]
   },
   "mixins": [
     "vulkanmod.mixins.json",
     "vulkanmod.android.mixins.json"
   ],
-  "accessWidener" : "vulkanmod.accesswidener",
-
+  "accessWidener": "vulkanmod.accesswidener",
   "depends": {
-    "fabricloader": ">=0.14.14",
-    "minecraft": "1.21.11"
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": ">=0.161.2+26.2"
   },
   "custom": {
     "fabric-renderer-api-v1:contains_renderer": true
